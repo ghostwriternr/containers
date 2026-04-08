@@ -482,6 +482,17 @@ export class Container<Env = Cloudflare.Env> extends DurableObject<Env> {
     return { ...(await this.state.getState()) };
   }
 
+  /**
+   * The unique identifier for the current container instance.
+   * This is an opaque string that changes every time a new container is provisioned
+   * (after sleep, crash, or eviction). Returns `undefined` when no container is
+   * currently running.
+   */
+  get instanceId(): string | undefined {
+    // TODO: Remove cast once @cloudflare/workers-types includes instanceId
+    return (this.container as unknown as { instanceId?: string }).instanceId;
+  }
+
   // ====================================
   //     OUTBOUND INTERCEPTION CONFIG
   // ====================================
